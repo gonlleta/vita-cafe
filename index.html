@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vita Café Inmobiliario · Campana</title>
+<meta name="description" content="Café de especialidad, pastelería casera y opciones para celíacos en Campana, Buenos Aires.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe6;--ink:#2b1d14;--brown:#6b4226;--accent:#c47f3b;--card:#fffaf3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,serif}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(246,239,230,.9);backdrop-filter:blur(8px);z-index:10}
+nav b{font-family:Fraunces,serif;font-size:1.3rem;color:var(--brown)}
+nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 6vw 60px;
+background:linear-gradient(rgba(43,29,20,.62),rgba(43,29,20,.7)),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=70') center/cover;color:#fff}
+.hero h1{font-size:clamp(2.6rem,8vw,5.5rem);line-height:1.05}
+.hero p{max-width:540px;margin:20px auto 32px;font-size:1.15rem;opacity:.92}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 28px;border-radius:40px;text-decoration:none;font-weight:500;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#a9692b}
+section{padding:90px 6vw;max-width:1100px;margin:auto}
+h2{font-size:2.3rem;color:var(--brown);margin-bottom:12px}
+.lead{max-width:640px;margin-bottom:40px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);padding:28px;border-radius:18px;box-shadow:0 6px 24px rgba(107,66,38,.08)}
+.card .e{font-size:2rem}
+.card h3{margin:10px 0 6px;font-size:1.25rem}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:stretch}
+iframe{width:100%;min-height:340px;border:0;border-radius:18px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tab{border:2px solid var(--accent);background:transparent;color:var(--brown);padding:9px 20px;border-radius:30px;cursor:pointer;font:500 .95rem Inter,sans-serif}
+.tab.on{background:var(--accent);color:#fff}
+.menu-list{display:none;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:6px 50px}
+.menu-list.on{display:grid}
+.item{padding:14px 0;border-bottom:1px dashed #d8c7b2;display:flex;justify-content:space-between;gap:16px;align-items:baseline}.item em{font-style:normal;font-weight:600;color:var(--accent);white-space:nowrap;font-size:1.05rem}.note{margin-top:28px;font-size:.85rem;opacity:.65}
+.item b{font-family:Fraunces,serif;font-size:1.1rem}
+.item span{display:block;font-size:.9rem;opacity:.75}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--card);padding:32px;border-radius:18px;box-shadow:0 6px 24px rgba(107,66,38,.08)}
+label{display:flex;flex-direction:column;font-size:.88rem;gap:6px;font-weight:500}
+input,select,textarea{font:inherit;padding:12px;border:1px solid #d8c7b2;border-radius:10px;background:#fff}
+form .full{grid-column:1/-1}
+form button{border:0;cursor:pointer;font:inherit;font-weight:500}
+#ok{display:none;grid-column:1/-1;background:#e6f2e0;padding:16px;border-radius:10px}
+.hidden{display:none!important}
+nav a.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;padding:7px 16px;border-radius:20px}
+nav a.ig:hover{color:#fff;opacity:.85}
+.hero-in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;width:100%;max-width:1200px}
+#cup{height:min(70vh,520px);cursor:grab}
+#cup canvas{display:block}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}#cup{height:340px}}
+section{min-height:80vh;padding-top:130px}
+footer{text-align:center;padding:36px;background:var(--brown);color:#f6efe6;font-size:.9rem}
+@media(max-width:760px){.info,form{grid-template-columns:1fr}nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<nav><b><a href="#" style="margin:0;font-size:inherit;color:inherit">Vita Café</a></b><div><a href="#propuesta">Propuesta</a><a href="#menu">Menú</a><a href="#visitanos">Visitanos</a><a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a></div></nav>
+
+<header class="hero"><div class="hero-in"><div>
+<h1>Vita Café<br>Inmobiliario</h1>
+<p>Buen café, pastelería casera y un rincón tranquilo en el corazón de Campana.</p>
+<a class="btn" style="background:transparent;border:2px solid #fff" href="#menu">Ver menú</a>
+</div><div id="cup" title="Arrastrá para girar"></div></div></header>
+
+<section id="propuesta">
+<h2>Nuestra propuesta</h2>
+<p class="lead">Un salón íntimo pensado para desayunar, leer, conversar o hacer una pausa en el día.</p>
+<div class="grid">
+<div class="card"><div class="e">☕</div><h3>Café de calidad</h3><p>Preparado con cuidado, uno de los favoritos de quienes nos visitan.</p></div>
+<div class="card"><div class="e">🍎</div><h3>Pastelería casera</h3><p>Crumble de manzana, budines y preparaciones del día que no están en la carta: preguntá en el mostrador.</p></div>
+<div class="card"><div class="e">🌾</div><h3>Opciones sin TACC</h3><p>Alternativas aptas para celíacos para que todos disfruten.</p></div>
+<div class="card"><div class="e">🍵</div><h3>Tés e infusiones</h3><p>Variedad de tés y bebidas para acompañar.</p></div>
+</div>
+</section>
+
+<section id="menu">
+<h2>Menú</h2>
+<p class="lead">Además de la carta, hay preparaciones caseras del día: consultá en el mostrador.</p>
+<div class="tabs"><button class="tab on" data-t="cafe">Cafetería</button><button class="tab" data-t="desa">Desayunos y meriendas</button><button class="tab" data-t="dulce">Pastelería</button><button class="tab" data-t="te">Tés e infusiones</button><button class="tab" data-t="sin">Sin TACC</button></div>
+<div class="menu-list on" id="cafe"><div class="item"><div><b>Espresso</b><span>Intenso y clásico</span></div><em>$2.800</em></div><div class="item"><div><b>Espresso doble</b><span>Doble carga</span></div><em>$3.500</em></div><div class="item"><div><b>Americano</b><span>Espresso largo con agua caliente</span></div><em>$3.000</em></div><div class="item"><div><b>Cortado</b><span>Espresso con un toque de leche</span></div><em>$3.200</em></div><div class="item"><div><b>Lágrima</b><span>Mucha leche, poco café</span></div><em>$3.400</em></div><div class="item"><div><b>Café con leche</b><span>Taza chica o grande</span></div><em>$3.800</em></div><div class="item"><div><b>Capuchino</b><span>Con espuma cremosa y cacao</span></div><em>$4.200</em></div><div class="item"><div><b>Latte</b><span>Suave y cremoso</span></div><em>$4.300</em></div><div class="item"><div><b>Flat white</b><span>Doble espresso, leche texturizada</span></div><em>$4.500</em></div><div class="item"><div><b>Moca</b><span>Café, chocolate y leche</span></div><em>$4.800</em></div><div class="item"><div><b>Café helado</b><span>Con hielo y un toque de crema</span></div><em>$4.600</em></div><div class="item"><div><b>Submarino</b><span>Leche caliente con barra de chocolate</span></div><em>$4.700</em></div><div class="item"><div><b>Chocolatada</b><span>Caliente o fría</span></div><em>$4.200</em></div></div>
+<div class="menu-list" id="desa"><div class="item"><div><b>Desayuno clásico</b><span>Café con leche, 2 medialunas y jugo de naranja</span></div><em>$8.900</em></div><div class="item"><div><b>Desayuno Vita</b><span>Café, tostado de jamón y queso y jugo</span></div><em>$10.500</em></div><div class="item"><div><b>Tostado de jamón y queso</b><span>En pan de miga o árabe</span></div><em>$6.500</em></div><div class="item"><div><b>Tostado completo</b><span>Jamón, queso, tomate y huevo</span></div><em>$7.800</em></div><div class="item"><div><b>Tostada con palta</b><span>Pan de masa madre, palta y limón</span></div><em>$7.900</em></div><div class="item"><div><b>Tostada con queso crema y mermelada</b><span>Pan casero</span></div><em>$5.200</em></div><div class="item"><div><b>Medialunas</b><span>Dulces o saladas, x2</span></div><em>$3.600</em></div><div class="item"><div><b>Yogur con granola</b><span>Frutas de estación y miel</span></div><em>$5.800</em></div><div class="item"><div><b>Jugo de naranja</b><span>Exprimido</span></div><em>$3.800</em></div><div class="item"><div><b>Licuado de frutas</b><span>Con agua o leche</span></div><em>$4.500</em></div></div>
+<div class="menu-list" id="dulce"><div class="item"><div><b>Crumble de manzana</b><span>Casero, nuestro clásico</span></div><em>$5.800</em></div><div class="item"><div><b>Budín del día</b><span>Limón, banana o naranja y chocolate</span></div><em>$3.900</em></div><div class="item"><div><b>Brownie</b><span>Con nueces</span></div><em>$4.800</em></div><div class="item"><div><b>Cheesecake</b><span>Con salsa de frutos rojos</span></div><em>$6.200</em></div><div class="item"><div><b>Lemon pie</b><span>Merengue italiano</span></div><em>$5.900</em></div><div class="item"><div><b>Torta del día</b><span>Consultá el sabor</span></div><em>$5.600</em></div><div class="item"><div><b>Alfajor casero</b><span>Dulce de leche y coco</span></div><em>$2.800</em></div><div class="item"><div><b>Cookies</b><span>Chips de chocolate</span></div><em>$2.600</em></div><div class="item"><div><b>Scon de queso</b><span>Con manteca</span></div><em>$3.200</em></div><div class="item"><div><b>Tarta de frutas</b><span>De estación</span></div><em>$5.800</em></div></div>
+<div class="menu-list" id="te"><div class="item"><div><b>Té negro</b><span>En hebras o saquito</span></div><em>$2.600</em></div><div class="item"><div><b>Té verde</b><span>Suave y fresco</span></div><em>$2.700</em></div><div class="item"><div><b>Té de hierbas</b><span>Manzanilla, menta o tilo</span></div><em>$2.600</em></div><div class="item"><div><b>Té chai latte</b><span>Especiado, con leche</span></div><em>$4.400</em></div><div class="item"><div><b>Matcha latte</b><span>Caliente o frío</span></div><em>$4.900</em></div><div class="item"><div><b>Mate cocido</b><span>Con leche o solo</span></div><em>$2.800</em></div><div class="item"><div><b>Limonada</b><span>Con menta y jengibre</span></div><em>$4.200</em></div><div class="item"><div><b>Agua mineral</b><span>Con o sin gas</span></div><em>$2.200</em></div></div>
+<div class="menu-list" id="sin"><div class="item"><div><b>Budín sin TACC</b><span>Del día</span></div><em>$4.200</em></div><div class="item"><div><b>Brownie sin TACC</b><span>Con nueces</span></div><em>$5.200</em></div><div class="item"><div><b>Alfajor sin TACC</b><span>Dulce de leche</span></div><em>$3.200</em></div><div class="item"><div><b>Pan sin TACC con queso crema</b><span>Tostado</span></div><em>$5.600</em></div><div class="item"><div><b>Tostado sin TACC</b><span>Jamón y queso</span></div><em>$7.200</em></div><div class="item"><div><b>Cookie sin TACC</b><span>Chips de chocolate</span></div><em>$2.900</em></div></div>
+<p class="note">Precios de ejemplo en pesos argentinos; consultá los valores vigentes en el local.</p>
+</section>
+
+
+
+<section id="visitanos">
+<h2>Visitanos</h2>
+<p class="lead">Av. Int. Jorge Rubén Varela 995, Campana, Buenos Aires.<br>Abrimos desde las 7:30 hs en días hábiles. Consultá horarios de fin de semana.</p>
+<div class="info">
+<div class="card"><h3>📍 Dirección</h3><p>Av. Int. Jorge Rubén Varela 995<br>Campana, Provincia de Buenos Aires</p><br>
+<a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/7Mc7N8wD231M6X8r7">Abrir en Google Maps</a></div>
+<iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Vita+Caf%C3%A9+Inmobiliario,+Av.+Int.+Jorge+Ruben+Varela+995,+Campana&output=embed"></iframe>
+</div>
+</section>
+
+<footer><p style="margin-bottom:8px"><a class="ig" target="_blank" rel="noopener" style="color:#fff;font-weight:500" href="https://www.instagram.com/">📷 Seguinos en Instagram</a></p>© 2026 Vita Café Inmobiliario · Campana, Buenos Aires</footer>
+<script>
+// Pegá el usuario de Instagram del café (sin @):
+const INSTAGRAM="vitacafeinmobiliario";
+if(INSTAGRAM)document.querySelectorAll('a.ig').forEach(a=>a.href='https://www.instagram.com/'+INSTAGRAM);
+function route(){
+ const id=location.hash.slice(1);
+ const views=['propuesta','menu','visitanos'];
+ const sel=views.includes(id)?id:null;
+ document.querySelector('.hero').classList.toggle('hidden',!!sel);
+ views.forEach(v=>document.getElementById(v).classList.toggle('hidden',sel?v!==sel:v!=='propuesta'));
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab,.menu-list').forEach(e=>e.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');});
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const box=document.getElementById('cup');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,3.2,7.5);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+r.shadowMap.enabled=true;box.appendChild(r.domElement);
+scene.add(new THREE.HemisphereLight(0xfff1dd,0x3a2415,1.1));
+const L=new THREE.DirectionalLight(0xffffff,2.2);L.position.set(4,7,5);L.castShadow=true;scene.add(L);
+const g=new THREE.Group();scene.add(g);
+const porc=new THREE.MeshStandardMaterial({color:0xfaf3e8,roughness:.25,metalness:.05,side:THREE.DoubleSide});
+const cupPts=[[0,0],[.9,0],[1.2,.15],[1.5,.9],[1.65,1.8],[1.7,2.0],[1.6,2.0],[1.55,1.8],[1.4,.95],[1.1,.35],[0,.3]].map(p=>new THREE.Vector2(p[0],p[1]));
+const cup=new THREE.Mesh(new THREE.LatheGeometry(cupPts,64),porc);cup.position.y=.25;cup.castShadow=true;g.add(cup);
+const saucerPts=[[0,0],[1.8,0],[2.6,.2],[2.8,.3],[2.8,.36],[2.55,.28],[1.8,.1],[0,.1]].map(p=>new THREE.Vector2(p[0],p[1]));
+const saucer=new THREE.Mesh(new THREE.LatheGeometry(saucerPts,64),porc);saucer.receiveShadow=true;g.add(saucer);
+const coffee=new THREE.Mesh(new THREE.CircleGeometry(1.56,64),new THREE.MeshStandardMaterial({color:0x3b1f10,roughness:.2}));
+coffee.rotation.x=-Math.PI/2;coffee.position.y=2.05;g.add(coffee);
+const foam=new THREE.Mesh(new THREE.TorusGeometry(.7,.14,16,48),new THREE.MeshStandardMaterial({color:0xe8c8a0,roughness:.6}));
+foam.rotation.x=Math.PI/2;foam.position.y=2.08;foam.scale.set(1,1,.2);g.add(foam);
+const heart=new THREE.Mesh(new THREE.CircleGeometry(.5,32),new THREE.MeshStandardMaterial({color:0xf0d9b8,roughness:.6}));
+heart.rotation.x=-Math.PI/2;heart.position.y=2.07;heart.scale.set(.9,1.3,1);g.add(heart);
+const handle=new THREE.Mesh(new THREE.TorusGeometry(.6,.14,16,32,Math.PI*1.2),porc);
+handle.position.set(1.65,1.35,0);handle.rotation.z=-Math.PI*.6;g.add(handle);
+const steam=[];const sm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.25});
+for(let i=0;i<14;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.18,12,12),sm.clone());s.userData={p:Math.random(),x:(Math.random()-.5)*1.2,z:(Math.random()-.5)*1.2};g.add(s);steam.push(s);}
+g.rotation.x=.12;
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableZoom=false;ctl.enablePan=false;ctl.target.set(0,1.3,0);ctl.autoRotate=true;ctl.autoRotateSpeed=2.2;
+function size(){const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',size);addEventListener('hashchange',()=>setTimeout(size,50));size();
+const clock=new THREE.Clock();
+(function loop(){const t=clock.getElapsedTime();
+ steam.forEach(s=>{const u=(t*.15+s.userData.p)%1;s.position.set(s.userData.x*.4+Math.sin(t+s.userData.x*5)*.2*u,2.2+u*2.2,s.userData.z*.4);s.scale.setScalar(.6+u*1.6);s.material.opacity=.28*(1-u);});
+ g.position.y=Math.sin(t*1.5)*.06;
+ ctl.update();r.render(scene,cam);requestAnimationFrame(loop);})();
+</script>
+</body>
+</html>
