@@ -57,16 +57,41 @@ nav a.ig:hover{color:#fff;opacity:.85}
 #cup{height:min(70vh,520px);cursor:grab}
 #cup canvas{display:block}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr}#cup{height:340px}}
-section{min-height:80vh;padding-top:130px}
+section{padding:80px 6vw;scroll-margin-top:60px}
+#menu{padding-top:120px;min-height:100vh;padding-bottom:140px}
+.badge{display:inline-block;padding:6px 16px;border-radius:20px;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);margin-bottom:18px}
+.badge.on::before,.badge.off::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.badge.on::before{background:#3ddc84}.badge.off::before{background:#ff6b6b}
+.feat{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fcard{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(36,73,58,.1)}
+.fcard img{width:100%;height:190px;object-fit:cover;display:block}
+.fcard div{padding:16px 20px}.fcard h3{font-size:1.15rem}.fcard p{font-size:.9rem;opacity:.75}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gal img{width:100%;height:230px;object-fit:cover;border-radius:14px;cursor:zoom-in;transition:.3s}
+.gal img:hover{transform:scale(1.03)}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;place-items:center;cursor:zoom-out}
+#lb img{max-width:92vw;max-height:90vh;border-radius:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.add{border:0;background:var(--accent);color:#fff;width:32px;height:32px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex:none;margin-left:10px}
+.item .r{display:flex;align-items:center}
+#cart{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(560px,92vw);background:var(--brown);color:#fff;border-radius:18px;padding:14px 18px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#cart.show{display:block}
+#cart .l{font-size:.85rem;max-height:90px;overflow:auto;margin-bottom:10px;opacity:.9}
+#cart .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#cart button{border:0;border-radius:30px;padding:10px 18px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+#cart .send{background:#25d366;color:#fff}#cart .clr{background:rgba(255,255,255,.2);color:#fff}
 footer{text-align:center;padding:36px;background:var(--brown);color:#f6efe6;font-size:.9rem}
 #burger{display:none;background:none;border:0;font-size:1.7rem;color:var(--brown);cursor:pointer;line-height:1}
 @media(max-width:760px){nav{padding:12px 5vw}#burger{display:block}nav>div{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 5vw 20px;box-shadow:0 10px 20px rgba(0,0,0,.08)}nav.open>div{display:flex}nav>div a{margin:0!important;padding:12px 0;border-bottom:1px solid #e3dccd;font-size:1.05rem}nav>div a.ig{margin-top:14px!important;text-align:center;border:0;padding:12px}.info,form{grid-template-columns:1fr}nav a{margin-left:12px}}
 </style>
 </head>
 <body>
-<nav><b><a href="#" style="margin:0;font-size:inherit;color:inherit">Vita Café</a></b><button id="burger" aria-label="Menú" onclick="this.parentNode.classList.toggle('open')">☰</button><div onclick="this.parentNode.classList.remove('open')"><a href="#propuesta">Propuesta</a><a href="#menu">Menú</a><a href="#inmo">Inmobiliaria</a><a href="#visitanos">Visitanos</a><a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a></div></nav>
+<nav><b><a href="#" style="margin:0;font-size:inherit;color:inherit">Vita Café</a></b><button id="burger" aria-label="Menú" onclick="this.parentNode.classList.toggle('open')">☰</button><div onclick="this.parentNode.classList.remove('open')"><a href="#propuesta">Propuesta</a><a href="#galeria">Galería</a><a href="#menu">Menú</a><a href="#inmo">Inmobiliaria</a><a href="#visitanos">Visitanos</a><a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a></div></nav>
 
+<div id="home">
 <header class="hero"><div class="hero-in"><div>
+<div id="open" class="badge"></div>
 <h1>Vita Café<br>Inmobiliario</h1>
 <p>Buen café, pastelería casera y un rincón tranquilo en el corazón de Campana.</p>
 <a class="btn" style="background:transparent;border:2px solid #fff" href="#menu">Ver menú</a>
@@ -83,8 +108,60 @@ footer{text-align:center;padding:36px;background:var(--brown);color:#f6efe6;font
 </div>
 </section>
 
+
+
+
+
+
+<section id="destacados">
+<h2>Platos destacados</h2>
+<p class="lead">Algunos de los favoritos de la casa.</p>
+<div class="grid feat">
+<div class="fcard rv"><img loading="lazy" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=70" alt="Latte"><div><h3>Latte</h3><p>Suave y cremoso, con arte</p></div></div>
+<div class="fcard rv"><img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=70" alt="Pastelería casera"><div><h3>Pastelería casera</h3><p>Crumble, budines y más</p></div></div>
+<div class="fcard rv"><img loading="lazy" src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=600&q=70" alt="Brunch"><div><h3>Brunch</h3><p>Dulce o salado, a toda hora</p></div></div>
+<div class="fcard rv"><img loading="lazy" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=70" alt="Café para llevar"><div><h3>Café para llevar</h3><p>Take away en minutos</p></div></div>
+</div>
+</section>
+
+<section id="galeria">
+<h2>Galería</h2>
+<p class="lead">Un vistazo al café. Más en <a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/" style="color:var(--accent);font-weight:600">nuestro Instagram</a>.</p>
+<div class="gal">
+<img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=70" alt="Vita Café" onclick="openLb(this.src)">
+<img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=700&q=70" alt="Vita Café" onclick="openLb(this.src)">
+<img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=70" alt="Vita Café" onclick="openLb(this.src)">
+<img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=70" alt="Vita Café" onclick="openLb(this.src)">
+<img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=70" alt="Vita Café" onclick="openLb(this.src)">
+<img class="rv" loading="lazy" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=70" alt="Vita Café" onclick="openLb(this.src)">
+</div>
+</section>
+
+<section id="inmo">
+<h2>¿Buscás casa? Tomemos un café</h2>
+<p class="lead">En Vita combinamos café con asesoría inmobiliaria: vení, tomáte algo rico y conversemos sobre lo que estás buscando.</p>
+<div class="grid">
+<div class="card"><div class="e">🏠</div><h3>Compra y venta</h3><p>Te orientamos en cada paso.</p></div>
+<div class="card"><div class="e">🔑</div><h3>Alquileres</h3><p>Propiedades en Campana y la zona.</p></div>
+<div class="card"><div class="e">💬</div><h3>Consulta sin compromiso</h3><p>Escribinos por Instagram o pasá por el local.</p></div>
+</div><br>
+<a class="btn ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Consultar por Instagram</a>
+</section>
+
+<section id="visitanos">
+<h2>Visitanos</h2>
+<p class="lead">Av. Int. Jorge Rubén Varela 995, Campana, Buenos Aires.<br>Abrimos desde las 7:30 hs en días hábiles. Consultá horarios de fin de semana.</p>
+<div class="info">
+<div class="card"><h3>📍 Dirección</h3><p>Av. Int. Jorge Rubén Varela 995<br>Campana, Provincia de Buenos Aires</p><br>
+<a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/7Mc7N8wD231M6X8r7">Abrir en Google Maps</a></div>
+<iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Vita+Caf%C3%A9+Inmobiliario,+Av.+Int.+Jorge+Ruben+Varela+995,+Campana&output=embed"></iframe>
+</div>
+</section>
+
+</div>
 <section id="menu">
 <h2>Menú</h2>
+<p class="lead" style="margin-bottom:10px">Tocá <b>+</b> para armar tu pedido de take away y mandarlo por WhatsApp.</p>
 <p class="lead">Además de la carta, hay preparaciones caseras del día: consultá en el mostrador.</p>
 <div class="tabs"><button class="tab on" data-t="cafe">Cafetería</button><button class="tab" data-t="desa">Desayunos y meriendas</button><button class="tab" data-t="dulce">Pastelería</button><button class="tab" data-t="te">Tés e infusiones</button><button class="tab" data-t="sin">Sin TACC</button><button class="tab" data-t="brunch">Brunch</button><button class="tab" data-t="salado">Salado</button><button class="tab" data-t="take">Take away</button></div>
 <div class="menu-list on" id="cafe"><div class="item"><div><b>Espresso</b><span>Intenso y clásico</span></div><em>$2.800</em></div><div class="item"><div><b>Espresso doble</b><span>Doble carga</span></div><em>$3.500</em></div><div class="item"><div><b>Americano</b><span>Espresso largo con agua caliente</span></div><em>$3.000</em></div><div class="item"><div><b>Cortado</b><span>Espresso con un toque de leche</span></div><em>$3.200</em></div><div class="item"><div><b>Lágrima</b><span>Mucha leche, poco café</span></div><em>$3.400</em></div><div class="item"><div><b>Café con leche</b><span>Taza chica o grande</span></div><em>$3.800</em></div><div class="item"><div><b>Capuchino</b><span>Con espuma cremosa y cacao</span></div><em>$4.200</em></div><div class="item"><div><b>Latte</b><span>Suave y cremoso</span></div><em>$4.300</em></div><div class="item"><div><b>Flat white</b><span>Doble espresso, leche texturizada</span></div><em>$4.500</em></div><div class="item"><div><b>Moca</b><span>Café, chocolate y leche</span></div><em>$4.800</em></div><div class="item"><div><b>Café helado</b><span>Con hielo y un toque de crema</span></div><em>$4.600</em></div><div class="item"><div><b>Submarino</b><span>Leche caliente con barra de chocolate</span></div><em>$4.700</em></div><div class="item"><div><b>Chocolatada</b><span>Caliente o fría</span></div><em>$4.200</em></div></div>
@@ -114,30 +191,9 @@ footer{text-align:center;padding:36px;background:var(--brown);color:#f6efe6;font
 <p class="note">Precios de ejemplo en pesos argentinos; consultá los valores vigentes en el local.</p>
 </section>
 
-
-
-<section id="inmo">
-<h2>¿Buscás casa? Tomemos un café</h2>
-<p class="lead">En Vita combinamos café con asesoría inmobiliaria: vení, tomáte algo rico y conversemos sobre lo que estás buscando.</p>
-<div class="grid">
-<div class="card"><div class="e">🏠</div><h3>Compra y venta</h3><p>Te orientamos en cada paso.</p></div>
-<div class="card"><div class="e">🔑</div><h3>Alquileres</h3><p>Propiedades en Campana y la zona.</p></div>
-<div class="card"><div class="e">💬</div><h3>Consulta sin compromiso</h3><p>Escribinos por Instagram o pasá por el local.</p></div>
-</div><br>
-<a class="btn ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Consultar por Instagram</a>
-</section>
-
-<section id="visitanos">
-<h2>Visitanos</h2>
-<p class="lead">Av. Int. Jorge Rubén Varela 995, Campana, Buenos Aires.<br>Abrimos desde las 7:30 hs en días hábiles. Consultá horarios de fin de semana.</p>
-<div class="info">
-<div class="card"><h3>📍 Dirección</h3><p>Av. Int. Jorge Rubén Varela 995<br>Campana, Provincia de Buenos Aires</p><br>
-<a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/7Mc7N8wD231M6X8r7">Abrir en Google Maps</a></div>
-<iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Vita+Caf%C3%A9+Inmobiliario,+Av.+Int.+Jorge+Ruben+Varela+995,+Campana&output=embed"></iframe>
-</div>
-</section>
-
 <footer><p style="margin-bottom:8px"><a class="ig" target="_blank" rel="noopener" style="color:#fff;font-weight:500" href="https://www.instagram.com/">📷 Seguinos en Instagram</a></p>© 2026 Vita Café Inmobiliario · Campana, Buenos Aires</footer>
+<div id="cart"></div>
+<div id="lb" onclick="this.style.display='none'"><img></div>
 <script>
 // Pegá el usuario de Instagram del café (sin @):
 const INSTAGRAM="vitacafeinmobiliario";
@@ -145,15 +201,49 @@ const INSTAGRAM="vitacafeinmobiliario";
 const WHATSAPP="";
 if(WHATSAPP){const w=document.createElement('a');w.href='https://wa.me/'+WHATSAPP;w.target='_blank';w.textContent='💬 WhatsApp';w.style.cssText='position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;padding:14px 20px;border-radius:40px;text-decoration:none;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20';document.body.appendChild(w);}
 if(INSTAGRAM)document.querySelectorAll('a.ig').forEach(a=>a.href='https://www.instagram.com/'+INSTAGRAM);
+// Horarios (supuestos, editar): dia 0=domingo. [apertura, cierre] en horas decimales
+const HORARIOS={0:null,1:[7.5,20],2:[7.5,20],3:[7.5,20],4:[7.5,20],5:[7.5,20],6:[8,20]};
+function abierto(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Buenos_Aires'}));
+ const h=HORARIOS[n.getDay()],t=n.getHours()+n.getMinutes()/60;
+ const el=document.getElementById('open');
+ if(h&&t>=h[0]&&t<h[1]){el.className='badge on';el.textContent='Abierto ahora · hasta las '+String(Math.floor(h[1])).padStart(2,'0')+':00';}
+ else{el.className='badge off';el.textContent='Cerrado ahora';}}
+abierto();
 function route(){
- const id=location.hash.slice(1);
- const views=['propuesta','menu','inmo','visitanos'];
- const sel=views.includes(id)?id:null;
- document.querySelector('.hero').classList.toggle('hidden',!!sel);
- views.forEach(v=>document.getElementById(v).classList.toggle('hidden',sel?v!==sel:v!=='propuesta'));
- window.scrollTo(0,0);
+ const id=location.hash.slice(1);const isMenu=id==='menu';
+ document.getElementById('home').classList.toggle('hidden',isMenu);
+ document.getElementById('menu').classList.toggle('hidden',!isMenu);
+ if(isMenu)window.scrollTo(0,0);
+ else if(id&&document.getElementById(id))setTimeout(()=>document.getElementById(id).scrollIntoView(),30);
+ else window.scrollTo(0,0);
+ document.getElementById('cart').classList.toggle('hidden',!isMenu);
 }
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.card,.rv').forEach(e=>{e.classList.add('rv');io.observe(e);});
+function openLb(src){const l=document.getElementById('lb');l.querySelector('img').src=src;l.style.display='grid';}
+window.openLb=openLb;
+// Pedido take away
+const cart={};
+function money(n){return '$'+n.toLocaleString('es-AR');}
+document.querySelectorAll('#menu .item').forEach(it=>{
+ const em=it.querySelector('em');const price=parseInt(em.textContent.replace(/\D/g,''));const name=it.querySelector('b').textContent;
+ const r=document.createElement('div');r.className='r';em.replaceWith(r);r.appendChild(em);
+ const b=document.createElement('button');b.className='add';b.textContent='+';b.setAttribute('aria-label','Agregar '+name);
+ b.onclick=()=>{cart[name]=cart[name]||{q:0,price};cart[name].q++;renderCart();};r.appendChild(b);});
+function text(){const ls=Object.entries(cart).map(([n,c])=>c.q+' x '+n+' ('+money(c.q*c.price)+')');
+ const tot=Object.values(cart).reduce((a,c)=>a+c.q*c.price,0);return {ls,tot};}
+function renderCart(){const {ls,tot}=text();const c=document.getElementById('cart');
+ c.classList.toggle('show',ls.length>0);
+ c.querySelector('.l').innerHTML=ls.join('<br>');c.querySelector('.t').textContent='Total '+money(tot);}
+document.getElementById('cart').innerHTML='<div class="l"></div><div class="row"><b class="t"></b><span><button class="clr">Vaciar</button> <button class="send">Pedir por WhatsApp</button></span></div>';
+document.querySelector('#cart .clr').onclick=()=>{for(const k in cart)delete cart[k];renderCart();};
+document.querySelector('#cart .send').onclick=()=>{const {ls,tot}=text();
+ const msg='Hola! Quiero hacer un pedido take away en Vita Café:\n'+ls.join('\n')+'\nTotal: '+money(tot);
+ if(WHATSAPP)window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+ else{navigator.clipboard&&navigator.clipboard.writeText(msg);alert('Todavía no hay WhatsApp configurado. Copié tu pedido:\n\n'+msg);}};
+route();
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tab,.menu-list').forEach(e=>e.classList.remove('on'));
  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');});
