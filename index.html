@@ -59,11 +59,12 @@ nav a.ig:hover{color:#fff;opacity:.85}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr}#cup{height:340px}}
 section{min-height:80vh;padding-top:130px}
 footer{text-align:center;padding:36px;background:var(--brown);color:#f6efe6;font-size:.9rem}
-@media(max-width:760px){nav{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 5vw}nav>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:100%}nav a{margin-left:0!important;font-size:.9rem}nav a.ig{margin-left:auto!important}.hero{padding-top:150px}section{padding-top:150px}.info,form{grid-template-columns:1fr}nav a{margin-left:12px}}
+#burger{display:none;background:none;border:0;font-size:1.7rem;color:var(--brown);cursor:pointer;line-height:1}
+@media(max-width:760px){nav{padding:12px 5vw}#burger{display:block}nav>div{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 5vw 20px;box-shadow:0 10px 20px rgba(0,0,0,.08)}nav.open>div{display:flex}nav>div a{margin:0!important;padding:12px 0;border-bottom:1px solid #e3dccd;font-size:1.05rem}nav>div a.ig{margin-top:14px!important;text-align:center;border:0;padding:12px}.info,form{grid-template-columns:1fr}nav a{margin-left:12px}}
 </style>
 </head>
 <body>
-<nav><b><a href="#" style="margin:0;font-size:inherit;color:inherit">Vita Café</a></b><div><a href="#propuesta">Propuesta</a><a href="#menu">Menú</a><a href="#inmo">Inmobiliaria</a><a href="#visitanos">Visitanos</a><a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a></div></nav>
+<nav><b><a href="#" style="margin:0;font-size:inherit;color:inherit">Vita Café</a></b><button id="burger" aria-label="Menú" onclick="this.parentNode.classList.toggle('open')">☰</button><div onclick="this.parentNode.classList.remove('open')"><a href="#propuesta">Propuesta</a><a href="#menu">Menú</a><a href="#inmo">Inmobiliaria</a><a href="#visitanos">Visitanos</a><a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a></div></nav>
 
 <header class="hero"><div class="hero-in"><div>
 <h1>Vita Café<br>Inmobiliario</h1>
