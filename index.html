@@ -4,10 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vita Café Inmobiliario · Campana</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>☕</text></svg>">
+<meta property="og:title" content="Vita Café Inmobiliario · Campana">
+<meta property="og:description" content="Café, brunch, take away y asesoría inmobiliaria. Av. Varela 995, Campana.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=70">
+<meta name="theme-color" content="#24493a">
 <meta name="description" content="Café de especialidad, pastelería casera y opciones para celíacos en Campana, Buenos Aires.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6efe6;--ink:#2b1d14;--brown:#6b4226;--accent:#c47f3b;--card:#fffaf3}
+:root{--bg:#f4efe4;--ink:#1d2b24;--brown:#24493a;--accent:#2f6b4f;--card:#fffdf7}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
@@ -58,7 +63,7 @@ footer{text-align:center;padding:36px;background:var(--brown);color:#f6efe6;font
 </style>
 </head>
 <body>
-<nav><b><a href="#" style="margin:0;font-size:inherit;color:inherit">Vita Café</a></b><div><a href="#propuesta">Propuesta</a><a href="#menu">Menú</a><a href="#visitanos">Visitanos</a><a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a></div></nav>
+<nav><b><a href="#" style="margin:0;font-size:inherit;color:inherit">Vita Café</a></b><div><a href="#propuesta">Propuesta</a><a href="#menu">Menú</a><a href="#inmo">Inmobiliaria</a><a href="#visitanos">Visitanos</a><a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Instagram</a></div></nav>
 
 <header class="hero"><div class="hero-in"><div>
 <h1>Vita Café<br>Inmobiliario</h1>
@@ -80,16 +85,46 @@ footer{text-align:center;padding:36px;background:var(--brown);color:#f6efe6;font
 <section id="menu">
 <h2>Menú</h2>
 <p class="lead">Además de la carta, hay preparaciones caseras del día: consultá en el mostrador.</p>
-<div class="tabs"><button class="tab on" data-t="cafe">Cafetería</button><button class="tab" data-t="desa">Desayunos y meriendas</button><button class="tab" data-t="dulce">Pastelería</button><button class="tab" data-t="te">Tés e infusiones</button><button class="tab" data-t="sin">Sin TACC</button></div>
+<div class="tabs"><button class="tab on" data-t="cafe">Cafetería</button><button class="tab" data-t="desa">Desayunos y meriendas</button><button class="tab" data-t="dulce">Pastelería</button><button class="tab" data-t="te">Tés e infusiones</button><button class="tab" data-t="sin">Sin TACC</button><button class="tab" data-t="brunch">Brunch</button><button class="tab" data-t="salado">Salado</button><button class="tab" data-t="take">Take away</button></div>
 <div class="menu-list on" id="cafe"><div class="item"><div><b>Espresso</b><span>Intenso y clásico</span></div><em>$2.800</em></div><div class="item"><div><b>Espresso doble</b><span>Doble carga</span></div><em>$3.500</em></div><div class="item"><div><b>Americano</b><span>Espresso largo con agua caliente</span></div><em>$3.000</em></div><div class="item"><div><b>Cortado</b><span>Espresso con un toque de leche</span></div><em>$3.200</em></div><div class="item"><div><b>Lágrima</b><span>Mucha leche, poco café</span></div><em>$3.400</em></div><div class="item"><div><b>Café con leche</b><span>Taza chica o grande</span></div><em>$3.800</em></div><div class="item"><div><b>Capuchino</b><span>Con espuma cremosa y cacao</span></div><em>$4.200</em></div><div class="item"><div><b>Latte</b><span>Suave y cremoso</span></div><em>$4.300</em></div><div class="item"><div><b>Flat white</b><span>Doble espresso, leche texturizada</span></div><em>$4.500</em></div><div class="item"><div><b>Moca</b><span>Café, chocolate y leche</span></div><em>$4.800</em></div><div class="item"><div><b>Café helado</b><span>Con hielo y un toque de crema</span></div><em>$4.600</em></div><div class="item"><div><b>Submarino</b><span>Leche caliente con barra de chocolate</span></div><em>$4.700</em></div><div class="item"><div><b>Chocolatada</b><span>Caliente o fría</span></div><em>$4.200</em></div></div>
 <div class="menu-list" id="desa"><div class="item"><div><b>Desayuno clásico</b><span>Café con leche, 2 medialunas y jugo de naranja</span></div><em>$8.900</em></div><div class="item"><div><b>Desayuno Vita</b><span>Café, tostado de jamón y queso y jugo</span></div><em>$10.500</em></div><div class="item"><div><b>Tostado de jamón y queso</b><span>En pan de miga o árabe</span></div><em>$6.500</em></div><div class="item"><div><b>Tostado completo</b><span>Jamón, queso, tomate y huevo</span></div><em>$7.800</em></div><div class="item"><div><b>Tostada con palta</b><span>Pan de masa madre, palta y limón</span></div><em>$7.900</em></div><div class="item"><div><b>Tostada con queso crema y mermelada</b><span>Pan casero</span></div><em>$5.200</em></div><div class="item"><div><b>Medialunas</b><span>Dulces o saladas, x2</span></div><em>$3.600</em></div><div class="item"><div><b>Yogur con granola</b><span>Frutas de estación y miel</span></div><em>$5.800</em></div><div class="item"><div><b>Jugo de naranja</b><span>Exprimido</span></div><em>$3.800</em></div><div class="item"><div><b>Licuado de frutas</b><span>Con agua o leche</span></div><em>$4.500</em></div></div>
 <div class="menu-list" id="dulce"><div class="item"><div><b>Crumble de manzana</b><span>Casero, nuestro clásico</span></div><em>$5.800</em></div><div class="item"><div><b>Budín del día</b><span>Limón, banana o naranja y chocolate</span></div><em>$3.900</em></div><div class="item"><div><b>Brownie</b><span>Con nueces</span></div><em>$4.800</em></div><div class="item"><div><b>Cheesecake</b><span>Con salsa de frutos rojos</span></div><em>$6.200</em></div><div class="item"><div><b>Lemon pie</b><span>Merengue italiano</span></div><em>$5.900</em></div><div class="item"><div><b>Torta del día</b><span>Consultá el sabor</span></div><em>$5.600</em></div><div class="item"><div><b>Alfajor casero</b><span>Dulce de leche y coco</span></div><em>$2.800</em></div><div class="item"><div><b>Cookies</b><span>Chips de chocolate</span></div><em>$2.600</em></div><div class="item"><div><b>Scon de queso</b><span>Con manteca</span></div><em>$3.200</em></div><div class="item"><div><b>Tarta de frutas</b><span>De estación</span></div><em>$5.800</em></div></div>
 <div class="menu-list" id="te"><div class="item"><div><b>Té negro</b><span>En hebras o saquito</span></div><em>$2.600</em></div><div class="item"><div><b>Té verde</b><span>Suave y fresco</span></div><em>$2.700</em></div><div class="item"><div><b>Té de hierbas</b><span>Manzanilla, menta o tilo</span></div><em>$2.600</em></div><div class="item"><div><b>Té chai latte</b><span>Especiado, con leche</span></div><em>$4.400</em></div><div class="item"><div><b>Matcha latte</b><span>Caliente o frío</span></div><em>$4.900</em></div><div class="item"><div><b>Mate cocido</b><span>Con leche o solo</span></div><em>$2.800</em></div><div class="item"><div><b>Limonada</b><span>Con menta y jengibre</span></div><em>$4.200</em></div><div class="item"><div><b>Agua mineral</b><span>Con o sin gas</span></div><em>$2.200</em></div></div>
 <div class="menu-list" id="sin"><div class="item"><div><b>Budín sin TACC</b><span>Del día</span></div><em>$4.200</em></div><div class="item"><div><b>Brownie sin TACC</b><span>Con nueces</span></div><em>$5.200</em></div><div class="item"><div><b>Alfajor sin TACC</b><span>Dulce de leche</span></div><em>$3.200</em></div><div class="item"><div><b>Pan sin TACC con queso crema</b><span>Tostado</span></div><em>$5.600</em></div><div class="item"><div><b>Tostado sin TACC</b><span>Jamón y queso</span></div><em>$7.200</em></div><div class="item"><div><b>Cookie sin TACC</b><span>Chips de chocolate</span></div><em>$2.900</em></div></div>
+<div class="menu-list" id="brunch">
+<div class="item"><div><b>Brunch Vita</b><span>Café, jugo, tostada con palta y huevo, medialuna y algo dulce</span></div><em>$13.500</em></div>
+<div class="item"><div><b>Brunch salado</b><span>Tostado completo, ensalada y bebida</span></div><em>$11.800</em></div>
+<div class="item"><div><b>Brunch dulce</b><span>Yogur con granola, panqueques o waffle y café</span></div><em>$10.900</em></div>
+<div class="item"><div><b>Huevos revueltos</b><span>Con pan de masa madre</span></div><em>$7.500</em></div>
+</div>
+<div class="menu-list" id="salado">
+<div class="item"><div><b>Menú ejecutivo</b><span>Plato del día, bebida y café</span></div><em>$12.900</em></div>
+<div class="item"><div><b>Ensalada Caesar</b><span>Pollo, parmesano y crutones</span></div><em>$9.800</em></div>
+<div class="item"><div><b>Sándwich de lomito</b><span>Con papas rústicas</span></div><em>$11.500</em></div>
+<div class="item"><div><b>Tarta del día</b><span>Con ensalada</span></div><em>$8.900</em></div>
+<div class="item"><div><b>Wrap de pollo</b><span>Vegetales grillados y salsa</span></div><em>$9.600</em></div>
+</div>
+<div class="menu-list" id="take">
+<div class="item"><div><b>Café para llevar</b><span>Cualquier café de la carta</span></div><em>desde $2.800</em></div>
+<div class="item"><div><b>Box dulce</b><span>Café + porción de pastelería</span></div><em>$7.900</em></div>
+<div class="item"><div><b>Tostado para llevar</b><span>Jamón y queso</span></div><em>$6.500</em></div>
+<div class="item"><div><b>Medialunas x6</b><span>Dulces o saladas</span></div><em>$9.900</em></div>
+</div>
 <p class="note">Precios de ejemplo en pesos argentinos; consultá los valores vigentes en el local.</p>
 </section>
 
 
+
+<section id="inmo">
+<h2>¿Buscás casa? Tomemos un café</h2>
+<p class="lead">En Vita combinamos café con asesoría inmobiliaria: vení, tomáte algo rico y conversemos sobre lo que estás buscando.</p>
+<div class="grid">
+<div class="card"><div class="e">🏠</div><h3>Compra y venta</h3><p>Te orientamos en cada paso.</p></div>
+<div class="card"><div class="e">🔑</div><h3>Alquileres</h3><p>Propiedades en Campana y la zona.</p></div>
+<div class="card"><div class="e">💬</div><h3>Consulta sin compromiso</h3><p>Escribinos por Instagram o pasá por el local.</p></div>
+</div><br>
+<a class="btn ig" target="_blank" rel="noopener" href="https://www.instagram.com/">Consultar por Instagram</a>
+</section>
 
 <section id="visitanos">
 <h2>Visitanos</h2>
@@ -105,10 +140,13 @@ footer{text-align:center;padding:36px;background:var(--brown);color:#f6efe6;font
 <script>
 // Pegá el usuario de Instagram del café (sin @):
 const INSTAGRAM="vitacafeinmobiliario";
+// WhatsApp del café (código de país, sin +), ej: "5493489123456". Vacío = botón oculto.
+const WHATSAPP="";
+if(WHATSAPP){const w=document.createElement('a');w.href='https://wa.me/'+WHATSAPP;w.target='_blank';w.textContent='💬 WhatsApp';w.style.cssText='position:fixed;right:20px;bottom:20px;background:#25d366;color:#fff;padding:14px 20px;border-radius:40px;text-decoration:none;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:20';document.body.appendChild(w);}
 if(INSTAGRAM)document.querySelectorAll('a.ig').forEach(a=>a.href='https://www.instagram.com/'+INSTAGRAM);
 function route(){
  const id=location.hash.slice(1);
- const views=['propuesta','menu','visitanos'];
+ const views=['propuesta','menu','inmo','visitanos'];
  const sel=views.includes(id)?id:null;
  document.querySelector('.hero').classList.toggle('hidden',!!sel);
  views.forEach(v=>document.getElementById(v).classList.toggle('hidden',sel?v!==sel:v!=='propuesta'));
